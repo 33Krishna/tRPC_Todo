@@ -1,5 +1,7 @@
 declare const appRouter: import("@trpc/server").TRPCBuiltRouter<{
-    ctx: object;
+    ctx: {
+        username?: string;
+    };
     meta: object;
     errorShape: import("@trpc/server").TRPCDefaultErrorShape;
     transformer: false;
@@ -11,6 +13,16 @@ declare const appRouter: import("@trpc/server").TRPCBuiltRouter<{
         };
         output: {
             id: string;
+        };
+        meta: object;
+    }>;
+    signUp: import("@trpc/server").TRPCMutationProcedure<{
+        input: {
+            email: string;
+            password: string;
+        };
+        output: {
+            token: string;
         };
         meta: object;
     }>;
